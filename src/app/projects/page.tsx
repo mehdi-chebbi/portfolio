@@ -38,9 +38,9 @@ export default function Projects() {
       organization: "Sahara and Sahel Observatory (OSS)",
       description: "Architected and deployed a production-grade Kubernetes infrastructure serving multiple international teams, handling critical environmental data processing workloads.",
       achievements: [
-        "Engineered multi-tenant Kubernetes cluster processing 5TB+ of geospatial data",
+        "Engineered multi-tenant Kubernetes cluster processing 2TB+ of data",
         "Implemented GlusterFS distributed storage with 800GB replicated volumes",
-        "Reduced deployment cycles from 4 hours to 8 minutes through automated CI/CD with Jenkins",
+        "Reduced deployment cycles from 30 minutes to 1 minute through automated CI/CD with Jenkins",
         "Implemented zero-downtime deployments serving 20+ microservices",
         "Built comprehensive observability stack with ELK, Prometheus, and Grafana",
         "Deployed Falco with custom security rules and automated pod quarantine via network policies",
@@ -62,7 +62,7 @@ export default function Projects() {
       achievements: [
         "Deployed 2-cluster setup spanning two cities within same region",
         "Implemented cross-cluster service mesh with Istio for secure networking",
-        "Achieved 99.9% uptime with automated failover between sites",
+        "Achieved 99.92% uptime with automated failover between sites",
         "Built intelligent traffic routing reducing latency by 45%",
         "Established cross-site data replication for critical workloads"
       ],
@@ -96,7 +96,7 @@ export default function Projects() {
       organization: "Enterprise Security Hardening",
       description: "Implemented comprehensive security architecture with runtime threat detection, secrets management, and automated compliance enforcement.",
       achievements: [
-        "Deployed HashiCorp Vault managing 100+ secrets with automated rotation",
+        "Deployed HashiCorp Vault managing 50+ secrets with automated rotation",
         "Integrated Falco for runtime security with custom rules and automated threat response",
         "Automated certificate lifecycle management with Cert-Manager",
         "Implemented network policies with Calico for pod-to-pod security and segmentation",
@@ -136,7 +136,6 @@ export default function Projects() {
         "Integrated 12+ security and quality gates in pipeline",
         "Achieved 90%+ test coverage enforcement across services",
         "Reduced pipeline execution time from 30min to 8min",
-        "Enabled 50+ deployments per day with automated rollbacks"
       ],
       technologies: ["Jenkins", "SonarQube", "Trivy", "Snyk", "Podman"],
       icon: Zap,
@@ -275,71 +274,7 @@ export default function Projects() {
             <p className="text-gray-400 text-lg">A comprehensive showcase of DevOps and cloud infrastructure projects</p>
           </div>
 
-          {/* Featured Project */}
-          <div className="mb-20">
-            <div className="flex items-center gap-2 mb-6">
-              <Sparkles className="w-5 h-5 text-yellow-400" />
-              <span className="text-yellow-400 font-semibold">Featured Project</span>
-            </div>
-            
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 hover:border-blue-500/50 transition-all hover:shadow-lg hover:shadow-blue-500/20">
-              <div className="md:flex">
-                <div className="md:w-2/5">
-                  <img 
-                    src={projects[0].image} 
-                    alt={projects[0].title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="md:w-3/5 p-8">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="px-3 py-1 bg-blue-500/10 border border-blue-500/30 rounded-full text-blue-400 text-sm font-semibold">
-                      Production
-                    </span>
-                    <span className="px-3 py-1 bg-purple-500/10 border border-purple-500/30 rounded-full text-purple-400 text-sm font-semibold">
-                      Enterprise
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-2xl font-bold text-white mb-3">{projects[0].title}</h3>
-                  <p className="text-gray-300 mb-6">{projects[0].description}</p>
-                  
-                  <div className="grid grid-cols-2 gap-4 mb-6">
-                    {projects[0].metrics.map((metric, i) => (
-                      <div key={i} className="bg-slate-900/50 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-1">
-                          <metric.icon className="w-4 h-4 text-blue-400" />
-                          <span className="text-gray-400 text-sm">{metric.label}</span>
-                        </div>
-                        <div className="text-xl font-bold text-white">{metric.value}</div>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <div className="mb-6">
-                    <h4 className="text-lg font-bold text-white mb-3">Key Technologies</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {projects[0].technologies.slice(0, 8).map((tech, i) => (
-                        <span key={i} className="px-3 py-1 bg-slate-900/50 border border-slate-700 rounded-lg text-gray-400 text-xs">
-                          {tech}
-                        </span>
-                      ))}
-                      {projects[0].technologies.length > 8 && (
-                        <span className="px-3 py-1 bg-slate-900/50 border border-slate-700 rounded-lg text-gray-400 text-xs">
-                          +{projects[0].technologies.length - 8} more
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  
-                  <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg transition-all transform hover:scale-105 flex items-center gap-2">
-                    <Eye className="w-4 h-4" />
-                    View Case Study
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+         
 
           {/* Project Timeline */}
           <div className="relative">

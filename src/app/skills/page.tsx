@@ -42,26 +42,7 @@ export default function Skills() {
     "Code Quality & Testing": ["SonarQube", "ESLint", "Jest", "Black", "MyPy", "Bandit"]
   };
 
-  const certifications = [
-    {
-      name: "Certified Kubernetes Administrator (CKA)",
-      issuer: "Cloud Native Computing Foundation",
-      date: "2024",
-      icon: Shield
-    },
-    {
-      name: "Terraform Associate",
-      issuer: "HashiCorp",
-      date: "2023",
-      icon: Layers
-    },
-    {
-      name: "AWS Certified DevOps Engineer",
-      issuer: "Amazon Web Services",
-      date: "2023",
-      icon: Cloud
-    }
-  ];
+
 
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden">
@@ -177,31 +158,7 @@ export default function Skills() {
         </div>
       </section>
 
-      {/* Certifications Section */}
-      <section className="relative py-16 px-4">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Certifications</h2>
-            <p className="text-gray-400 text-lg">Professional certifications validating expertise</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {certifications.map((cert, idx) => (
-              <div key={idx} className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-blue-500/50 transition-all hover:shadow-lg hover:shadow-blue-500/20">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-4">
-                  <cert.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">{cert.name}</h3>
-                <p className="text-gray-400 text-sm mb-2">{cert.issuer}</p>
-                <div className="flex items-center gap-2 text-gray-500 text-xs">
-                  <Calendar className="w-3 h-3" />
-                  <span>{cert.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    
 
       {/* Experience Level Section */}
       <section className="relative py-16 px-4">
@@ -214,7 +171,7 @@ export default function Skills() {
           <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
             <div className="space-y-6">
               {[
-                { skill: "Kubernetes", level: "Expert", percentage: 95, color: "from-blue-500 to-blue-600" },
+                { skill: "Kubernetes", level: "Advanced", percentage: 95, color: "from-blue-500 to-blue-600" },
                 { skill: "Docker & Containerization", level: "Advanced", percentage: 90, color: "from-cyan-500 to-cyan-600" },
                 { skill: "CI/CD Pipelines", level: "Advanced", percentage: 88, color: "from-purple-500 to-purple-600" },
                 { skill: "Monitoring & Observability", level: "Advanced", percentage: 85, color: "from-green-500 to-green-600" },
