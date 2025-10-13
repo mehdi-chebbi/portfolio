@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Github, Linkedin, Mail, Server, Code, Database, Shield, AlertCircle, GitBranch, Cloud, Lock, Bell, FileText, ChevronDown, ExternalLink, Briefcase, GraduationCap, Award, Calendar, Zap, Activity, TrendingUp, Cpu, HardDrive, Network, Eye, Globe, Menu, X, Star, MapPin, Terminal, Users, Figma, Layers, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function Contact() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -17,6 +19,7 @@ export default function Contact() {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const t = useTranslations();
 
   // Mouse cursor effect
   useEffect(() => {
@@ -105,7 +108,7 @@ export default function Contact() {
             </div>
             
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-1">
+            <div className="hidden md:flex items-center space-x-1">
               {['home', 'journey', 'projects', 'skills', 'contact'].map((section) => (
                 <Link
                   key={section}
@@ -121,9 +124,12 @@ export default function Contact() {
                   {section === 'contact' && (
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/50"></div>
                   )}
-                  <span className="relative">{section}</span>
+                  <span className="relative">{t(`navigation.${section}`)}</span>
                 </Link>
               ))}
+              <div className="ml-4">
+                <LanguageSwitcher />
+              </div>
             </div>
 
             {/* Mobile Menu Button */}
@@ -151,9 +157,12 @@ export default function Contact() {
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {section}
+                  {t(`navigation.${section}`)}
                 </Link>
               ))}
+              <div className="px-4 py-2">
+                <LanguageSwitcher />
+              </div>
             </div>
           )}
         </div>
@@ -162,20 +171,20 @@ export default function Contact() {
       {/* Contact Section */}
       <section className="relative pt-32 pb-20 px-4 min-h-screen flex items-center">
         <div className="max-w-4xl mx-auto w-full text-center">
-          <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Let's Connect</h2>
+          <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">{t('contact.title')}</h2>
           <p className="text-gray-400 text-xl mb-12 leading-relaxed max-w-2xl mx-auto">
-            Open to discussing cloud infrastructure projects, DevOps best practices, or exploring new opportunities in platform engineering and SRE roles.
+            {t('contact.subtitle')}
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <a href="mailto:mehdipfe437@gmail.com" className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/50">
               <Mail className="w-5 h-5" />
-              <span className="font-semibold">Send Email</span>
+              <span className="font-semibold">{t('contact.sendEmail')}</span>
               <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
            
             <a href="https://www.linkedin.com/in/mehdi-chebbi22/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white rounded-xl border border-slate-700 hover:border-blue-500/50 transition-all">
               <Linkedin className="w-5 h-5" />
-              <span className="font-semibold">LinkedIn</span>
+              <span className="font-semibold">{t('contact.linkedin')}</span>
             </a>
           </div>
           
@@ -184,7 +193,7 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2 text-left">Name</label>
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2 text-left">{t('contact.form.name')}</label>
                   <input 
                     type="text" 
                     id="name" 
@@ -193,11 +202,11 @@ export default function Contact() {
                     onChange={handleInputChange}
                     required
                     className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Your name"
+                    placeholder={t('contact.form.namePlaceholder')}
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2 text-left">Email</label>
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2 text-left">{t('contact.form.email')}</label>
                   <input 
                     type="email" 
                     id="email" 
@@ -206,12 +215,12 @@ export default function Contact() {
                     onChange={handleInputChange}
                     required
                     className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="mehdichebbi111@gmail.com"
+                    placeholder={t('contact.form.emailPlaceholder')}
                   />
                 </div>
               </div>
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2 text-left">Subject</label>
+                <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2 text-left">{t('contact.form.subject')}</label>
                 <input 
                   type="text" 
                   id="subject" 
@@ -220,11 +229,11 @@ export default function Contact() {
                   onChange={handleInputChange}
                   required
                   className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="What's this about?"
+                  placeholder={t('contact.form.subjectPlaceholder')}
                 />
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2 text-left">Message</label>
+                <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2 text-left">{t('contact.form.message')}</label>
                 <textarea 
                   id="message" 
                   name="message"
@@ -233,7 +242,7 @@ export default function Contact() {
                   required
                   rows={4} 
                   className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Your message..."
+                  placeholder={t('contact.form.messagePlaceholder')}
                 ></textarea>
               </div>
               <button 
@@ -243,7 +252,7 @@ export default function Contact() {
               >
                 <Mail className="w-5 h-5" />
                 <span className="font-semibold">
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  {isSubmitting ? t('contact.form.sending') : t('contact.form.sendMessage')}
                 </span>
               </button>
             </form>
@@ -251,9 +260,9 @@ export default function Contact() {
           
           <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 max-w-2xl mx-auto">
             <p className="text-gray-300 text-lg leading-relaxed">
-              "Building reliable, scalable, and secure infrastructure is not just about the tools—it's about creating systems that empower teams to ship faster while maintaining operational excellence."
+              "{t('contact.quote')}"
             </p>
-            <p className="text-blue-400 font-semibold mt-4">- Mehdi Chebbi</p>
+            <p className="text-blue-400 font-semibold mt-4">{t('contact.author')}</p>
           </div>
         </div>
       </section>
