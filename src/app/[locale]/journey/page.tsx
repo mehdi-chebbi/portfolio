@@ -1,14 +1,17 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Github, Linkedin, Mail, Server, Code, Database, Shield, AlertCircle, GitBranch, Cloud, Lock, Bell, FileText, ChevronDown, ExternalLink, Briefcase, GraduationCap, Award, Calendar, Zap, Activity, TrendingUp, Cpu, HardDrive, Network, Eye, Globe, Menu, X, Star, MapPin, Terminal, Users, Figma, Layers, Sparkles } from 'lucide-react';
+import { Github, Linkedin, Mail, Briefcase, GraduationCap, Award, Globe, Activity, Shield, HardDrive, Zap, Menu, X, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
-export default function Projects() {
+export default function Journey() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [hoveredElement, setHoveredElement] = useState(null);
+  const t = useTranslations();
 
   // Mouse cursor effect
   useEffect(() => {
@@ -32,15 +35,24 @@ export default function Projects() {
 
   const timeline = [
     {
-      year: "2024-2025",
-      type: "experience",
-      title: "DevOps Engineer - Final Year Project",
+      year: "September 2025",
+      type: "achievement",
+      title: "National Engineering Diploma",
+      organization: "ESPRIT - Private Higher School of Engineering and Technology",
+      description: "Graduated with a degree in Computer Science Engineering with honors, specializing in Cloud Infrastructure and DevOps practices.",
+      icon: GraduationCap,
+      color: "from-blue-500 to-blue-600",
+      tags: ["Education", "Computer Science", "Engineering"]
+    },
+    {
+      year: "February 2025 - September 2025",
+      type: "internship",
+      title: "DevOps Engineer - Final Year Internship",
       organization: "Sahara and Sahel Observatory (OSS)",
-      description: "Architected and deployed a production-grade Kubernetes infrastructure serving multiple international teams, handling critical environmental data processing workloads.",
+      description: "Architected and deployed a production-grade Kubernetes infrastructure .",
       achievements: [
-        "Engineered multi-tenant Kubernetes cluster processing 2TB+ of data",
-        "Implemented GlusterFS distributed storage with 800GB replicated volumes",
-        "Reduced deployment cycles from 30 minutes to 1 minute through automated CI/CD with Jenkins",
+        "Engineered Kubernetes cluster processing 2TB+ of geospatial data",
+        "Reduced deployment cycles from 30 mins to 1 minute through automated CI/CD with Jenkins",
         "Implemented zero-downtime deployments serving 20+ microservices",
         "Built comprehensive observability stack with ELK, Prometheus, and Grafana",
         "Deployed Falco with custom security rules and automated pod quarantine via network policies",
@@ -54,131 +66,62 @@ export default function Projects() {
       tags: ["DevOps", "Kubernetes", "CI/CD", "Monitoring"]
     },
     {
-      year: "2024",
-      type: "project",
-      title: "Multi-Site Kubernetes Infrastructure",
-      organization: "Distributed Infrastructure Initiative",
-      description: "Designed and implemented a multi-site Kubernetes architecture across two geographic locations for improved availability and disaster recovery capabilities.",
+      year: "July 2024 - February 2025",
+      type: "internship",
+      title: "Web Development & DevOps Intern",
+      organization: "Sahara and Sahel Observatory (OSS)",
+      description: "Developed automated systems and web platforms for satellite data processing and managed application deployments and server infrastructure.",
       achievements: [
-        "Deployed 2-cluster setup spanning two cities within same region",
-        "Implemented cross-cluster service mesh with Istio for secure networking",
-        "Achieved 99.92% uptime with automated failover between sites",
-        "Built intelligent traffic routing reducing latency by 45%",
-        "Established cross-site data replication for critical workloads"
+        "Built automated download system for Sentinel-1, Sentinel-2, and Sentinel-3 satellite images",
+        "Corrected, deployed and optimized MISLAND-Africa and MISLAND-North Africa platforms",
+        "Developed ADAPT-WAP dissemination platform",
+        "Created Copernicus data visualization solution as MISBAR alternative",
+        "Designed online tender submission system for OSS website",
+        "Managed application deployments and server infrastructure maintenance",
+        "Performed server configuration, monitoring, and optimization tasks"
       ],
-      technologies: ["Kubernetes", "Istio", "ArgoCD", "Terraform", "Cilium"],
+      technologies: ["Python", "JavaScript", "Django", "React", "PostgreSQL", "Satellite APIs", "Linux", "Server Management"],
       icon: Globe,
       color: "from-purple-500 to-purple-600",
-      tags: ["Multi-Cloud", "High Availability", "Disaster Recovery"]
+      tags: ["Web Development", "DevOps", "Server Management"]
     },
     {
-      year: "2024",
-      type: "project",
-      title: "Comprehensive Observability Platform",
-      organization: "Full-Stack Monitoring Solution",
-      description: "Built an integrated observability platform combining metrics, logs, and traces for complete application visibility and performance monitoring.",
+      year: "June 2023 - July 2023",
+      type: "internship",
+      title: "Software Development Intern",
+      organization: "TOPNET Tunisia",
+      description: "Developed comprehensive administrative dashboard for real-time operations supervision with advanced security features.",
       achievements: [
-        "Deployed ELK Stack processing 10K+ log lines daily across multiple services",
-        "Integrated distributed tracing with Jaeger tracking 5K+ requests/min",
-        "Built custom Grafana dashboards with real-time alerting capabilities",
-        "Implemented automated incident response reducing MTTR by 60%",
-        "Created unified alerting system across Telegram, Email, and Facebook"
+        "Built complete Java administrative dashboard for real-time operations monitoring",
+        "Implemented secure multi-user management with custom roles and permissions",
+        "Designed modular and scalable architecture for future integrations",
+        "Created automation-ready foundation for operational workflows"
       ],
-      technologies: ["ELK Stack", "Prometheus", "Grafana", "Jaeger", "AlertManager"],
-      icon: Activity,
+      technologies: ["Java", "Spring Boot", "MySQL", "JavaScript", "REST APIs"],
+      icon: Briefcase,
       color: "from-green-500 to-green-600",
-      tags: ["Monitoring", "Observability", "Logging"]
+      tags: ["Java Development", "Dashboard", "Security"]
     },
     {
-      year: "2023",
-      type: "project",
-      title: "Zero-Trust Security Infrastructure",
-      organization: "Enterprise Security Hardening",
-      description: "Implemented comprehensive security architecture with runtime threat detection, secrets management, and automated compliance enforcement.",
+      year: "February 2022 - June 2022",
+      type: "internship",
+      title: "IoT Development Intern",
+      organization: "SAGEMCOM Tunisia",
+      description: "Designed and developed IoT gateway solution for industrial air compressor monitoring with real-time alerting system.",
       achievements: [
-        "Deployed HashiCorp Vault managing 50+ secrets with automated rotation",
-        "Integrated Falco for runtime security with custom rules and automated threat response",
-        "Automated certificate lifecycle management with Cert-Manager",
-        "Implemented network policies with Calico for pod-to-pod security and segmentation",
-        "Built automated security scanning pipeline with Trivy and Snyk"
+        "Developed data collection gateway for multiple air compressors",
+        "Implemented WiFi-based data transfer to server using MQTT protocol",
+        "Created web interface for real-time data visualization",
+        "Built alert system for compressor failure detection and notification"
       ],
-      technologies: ["HashiCorp Vault", "Falco", "Cert-Manager", "Calico", "Trivy", "Snyk"],
-      icon: Shield,
+      technologies: ["IoT", "MQTT", "WiFi", "Embedded Systems", "Web Development"],
+      icon: Activity,
       color: "from-red-500 to-red-600",
-      tags: ["Security", "Zero-Trust", "Compliance"]
-    },
-    {
-      year: "2023",
-      type: "project",
-      title: "Cloud-Native Storage Platform",
-      organization: "Distributed Storage Solution",
-      description: "Architected a highly available distributed storage system with automatic replication and disaster recovery capabilities.",
-      achievements: [
-        "Deployed Longhorn for cloud-native persistent storage management",
-        "Built automated backup system with point-in-time recovery",
-        "Achieved high storage availability with self-healing capabilities",
-        "Designed multi-tier storage strategy optimizing performance and cost",
-        "Implemented automated volume provisioning and scaling"
-      ],
-      technologies: ["Longhorn", "Rook-Ceph", "MinIO"],
-      icon: HardDrive,
-      color: "from-yellow-500 to-yellow-600",
-      tags: ["Storage", "Data Management", "Backup"]
-    },
-    {
-      year: "2023",
-      type: "project",
-      title: "Automated CI/CD Pipeline Factory",
-      organization: "DevOps Automation Platform",
-      description: "Created a self-service CI/CD platform enabling teams to deploy applications with comprehensive quality and security gates.",
-      achievements: [
-        "Built Jenkins-based CI/CD pipelines with automated deployments",
-        "Integrated 12+ security and quality gates in pipeline",
-        "Achieved 90%+ test coverage enforcement across services",
-        "Reduced pipeline execution time from 30min to 8min",
-      ],
-      technologies: ["Jenkins", "SonarQube", "Trivy", "Snyk", "Podman"],
-      icon: Zap,
-      color: "from-orange-500 to-orange-600",
-      tags: ["CI/CD", "Automation", "DevOps"]
+      tags: ["IoT", "MQTT", "Industrial Monitoring"]
     }
   ];
 
-  const projects = [
-    {
-      title: "Enterprise Kubernetes Platform",
-      type: "Production Cloud Infrastructure",
-      description: "Built a complete enterprise-grade Kubernetes ecosystem with advanced automation, security, and observability - handling critical workloads with high reliability.",
-      technologies: ["Kubernetes", "Docker", "Jenkins", "Prometheus", "Grafana", "Falco", "Calico", "MetalLB", "Nginx", "GlusterFS", "ELK Stack", "HashiCorp Vault", "Cert-Manager", "Longhorn", "Istio", "ArgoCD"],
-      highlights: [
-        "Multi-cluster orchestration across development, staging, and production environments",
-        "Automated CI/CD pipelines deploying 50+ times daily with zero downtime",
-        "Real-time observability processing 500K+ metrics/minute with ELK Stack",
-        "Runtime security with Falco detecting and auto-remediating threats in real-time",
-        "Distributed storage managing 10TB+ with automatic replication and failover",
-        "Auto-scaling infrastructure handling 5x traffic spikes seamlessly",
-        "RBAC and network policies enforcing zero-trust security model",
-        "HashiCorp Vault managing 500+ secrets with automated rotation",
-        "Cert-Manager automating TLS for 200+ certificates",
-        "Service mesh with Istio providing end-to-end encryption and observability",
-        "GitOps deployment model with ArgoCD ensuring declarative infrastructure",
-        "Multi-channel alerting (Telegram, Email, Facebook) with intelligent routing"
-      ],
-      metrics: [
-        { label: "Uptime", value: "99.9%", icon: TrendingUp },
-        { label: "Deploy Speed", value: "8 min", icon: Zap },
-        { label: "Daily Deploys", value: "50+", icon: GitBranch },
-        { label: "Storage", value: "10TB+", icon: HardDrive }
-      ],
-      impact: [
-        "Reduced infrastructure costs by 45% through intelligent resource optimization",
-        "Decreased mean time to recovery (MTTR) from 2h to 15min",
-        "Improved developer productivity by 200% with self-service deployments",
-        "Eliminated critical security incidents through automated threat detection"
-      ],
-      image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
-    }
-  ];
+
 
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden">
@@ -212,25 +155,28 @@ export default function Projects() {
             </div>
             
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-1">
+            <div className="hidden md:flex items-center space-x-1">
               {['home', 'journey', 'projects', 'skills', 'contact'].map((section) => (
                 <Link
                   key={section}
                   href={`/${section === 'home' ? '' : section}`}
                   className={`px-4 py-2 rounded-lg capitalize transition-all relative overflow-hidden ${
-                    section === 'projects'
+                    section === 'journey'
                       ? 'text-white'
                       : 'text-gray-400 hover:text-white'
                   }`}
                   onMouseEnter={() => setHoveredElement('nav')}
                   onMouseLeave={() => setHoveredElement(null)}
                 >
-                  {section === 'projects' && (
+                  {section === 'journey' && (
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/50"></div>
                   )}
-                  <span className="relative">{section}</span>
+                  <span className="relative">{t(`navigation.${section}`)}</span>
                 </Link>
               ))}
+              <div className="ml-4">
+                <LanguageSwitcher />
+              </div>
             </div>
 
             {/* Mobile Menu Button */}
@@ -252,38 +198,38 @@ export default function Projects() {
                   key={section}
                   href={`/${section === 'home' ? '' : section}`}
                   className={`w-full px-4 py-2 rounded-lg capitalize transition-all text-left ${
-                    section === 'projects'
+                    section === 'journey'
                       ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
                       : 'text-gray-400 hover:text-white hover:bg-slate-800'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {section}
+                  {t(`navigation.${section}`)}
                 </Link>
               ))}
+              <div className="px-4 py-2">
+                <LanguageSwitcher />
+              </div>
             </div>
           )}
         </div>
       </nav>
 
-      {/* Projects Section */}
+      {/* Journey Timeline Section */}
       <section className="relative pt-32 pb-20 px-4">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Projects Portfolio</h2>
-            <p className="text-gray-400 text-lg">A comprehensive showcase of DevOps and cloud infrastructure projects</p>
+            <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">{t('journey.title')}</h2>
+            <p className="text-gray-400 text-lg">{t('journey.subtitle')}</p>
           </div>
 
-         
-
-          {/* Project Timeline */}
           <div className="relative">
             {/* Vertical Line */}
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 via-green-500 via-red-500 via-yellow-500 via-orange-500 to-cyan-500"></div>
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-cyan-500 via-purple-500 via-green-500 to-red-500"></div>
 
-            {/* Timeline Items - filtering only project types */}
+            {/* Timeline Items */}
             <div className="space-y-12">
-              {timeline.filter(item => item.type === 'project' || item.type === 'experience').map((item, idx) => (
+              {timeline.map((item, idx) => (
                 <div key={idx} className="relative pl-20 group">
                   {/* Icon */}
                   <div className={`absolute left-0 w-16 h-16 bg-gradient-to-br ${item.color} rounded-xl flex items-center justify-center border-4 border-slate-950 shadow-lg shadow-blue-500/30 transition-transform duration-300 group-hover:scale-110`}>
@@ -297,12 +243,22 @@ export default function Projects() {
                         {item.year}
                       </span>
                       <span className="text-gray-500">|</span>
-                      <span className="text-gray-400 text-sm capitalize">{item.type === 'experience' ? 'Final Year Project' : 'Personal Project'}</span>
+                      <span className="text-gray-400 text-sm capitalize">{item.type}</span>
                     </div>
 
                     <h3 className="text-2xl font-bold text-white mb-2">{item.title}</h3>
                     <p className="text-cyan-400 font-semibold mb-3">{item.organization}</p>
                     <p className="text-gray-300 leading-relaxed mb-4">{item.description}</p>
+
+                    {item.tags && (
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {item.tags.map((tag, i) => (
+                          <span key={i} className="px-3 py-1 bg-slate-900/50 border border-slate-700 rounded-lg text-gray-400 text-xs">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     {item.achievements && (
                       <div className="space-y-2 mb-4">
@@ -339,16 +295,17 @@ export default function Projects() {
         </div>
       </section>
 
+      
+
       {/* Footer */}
       <footer className="relative py-8 px-4 border-t border-slate-800 bg-slate-950/50">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-center md:text-left mb-4 md:mb-0">
-              <p className="text-gray-500">© 2025 Mehdi Chebbi. DevOps Engineer | Cloud Infrastructure Specialist</p>
-              <p className="text-gray-600 text-sm mt-1">Built with React & Tailwind CSS • Deployed on Vercel</p>
+              <p className="text-gray-500">{t('footer.copyright')}</p>
+              <p className="text-gray-600 text-sm mt-1">{t('footer.builtWith')}</p>
             </div>
             <div className="flex gap-4">
-            
               <a href="https://www.linkedin.com/in/mehdi-chebbi22/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center justify-center border border-slate-700 hover:border-blue-500/50 transition-all">
                 <Linkedin className="w-5 h-5 text-gray-400" />
               </a>

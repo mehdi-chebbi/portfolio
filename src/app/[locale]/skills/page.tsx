@@ -3,12 +3,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Github, Linkedin, Mail, Server, Code, Database, Shield, AlertCircle, GitBranch, Cloud, Lock, Bell, FileText, ChevronDown, ExternalLink, Briefcase, GraduationCap, Award, Calendar, Zap, Activity, TrendingUp, Cpu, HardDrive, Network, Eye, Globe, Menu, X, Star, MapPin, Terminal, Users, Figma, Layers, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function Skills() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [hoveredElement, setHoveredElement] = useState(null);
+  const t = useTranslations();
 
   // Mouse cursor effect
   useEffect(() => {
@@ -76,7 +79,7 @@ export default function Skills() {
             </div>
             
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-1">
+            <div className="hidden md:flex items-center space-x-1">
               {['home', 'journey', 'projects', 'skills', 'contact'].map((section) => (
                 <Link
                   key={section}
@@ -92,9 +95,12 @@ export default function Skills() {
                   {section === 'skills' && (
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/50"></div>
                   )}
-                  <span className="relative">{section}</span>
+                  <span className="relative">{t(`navigation.${section}`)}</span>
                 </Link>
               ))}
+              <div className="ml-4">
+                <LanguageSwitcher />
+              </div>
             </div>
 
             {/* Mobile Menu Button */}
@@ -122,9 +128,12 @@ export default function Skills() {
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {section}
+                  {t(`navigation.${section}`)}
                 </Link>
               ))}
+              <div className="px-4 py-2">
+                <LanguageSwitcher />
+              </div>
             </div>
           )}
         </div>
@@ -134,8 +143,8 @@ export default function Skills() {
       <section className="relative pt-32 pb-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Technical Expertise</h2>
-            <p className="text-gray-400 text-lg">Comprehensive skill set across cloud infrastructure, DevOps, and security</p>
+            <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">{t('skills.title')}</h2>
+            <p className="text-gray-400 text-lg">{t('skills.subtitle')}</p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
