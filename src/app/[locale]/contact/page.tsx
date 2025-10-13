@@ -157,9 +157,12 @@ export default function Contact() {
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {section}
+                  {t(`navigation.${section}`)}
                 </Link>
               ))}
+              <div className="px-4 py-2">
+                <LanguageSwitcher />
+              </div>
             </div>
           )}
         </div>
@@ -257,9 +260,9 @@ export default function Contact() {
           
           <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700 max-w-2xl mx-auto">
             <p className="text-gray-300 text-lg leading-relaxed">
-              "Building reliable, scalable, and secure infrastructure is not just about the tools—it's about creating systems that empower teams to ship faster while maintaining operational excellence."
+              "{t('contact.quote')}"
             </p>
-            <p className="text-blue-400 font-semibold mt-4">- Mehdi Chebbi</p>
+            <p className="text-blue-400 font-semibold mt-4">{t('contact.author')}</p>
           </div>
         </div>
       </section>
