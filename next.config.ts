@@ -1,7 +1,4 @@
 import type { NextConfig } from "next";
-import createNextIntlPlugin from 'next-intl/plugin';
-
-const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -11,6 +8,9 @@ const nextConfig: NextConfig = {
   // 禁用 Next.js 热重载，由 nodemon 处理重编译
   reactStrictMode: false,
   output: 'standalone',
+  async redirects() {
+    return [{ source: '/projects', destination: '/journey', permanent: true }];
+  },
   webpack: (config, { dev }) => {
     if (dev) {
       // 禁用 webpack 的热模块替换
@@ -26,4 +26,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;

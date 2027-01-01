@@ -13,19 +13,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const appPassword = process.env.GMAIL_APP_PASSWORD;
+    if (!appPassword) {
+      return NextResponse.json(
+        { error: 'Email service is not configured' },
+        { status: 503 }
+      );
+    }
+
     // Create transporter using Gmail
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
         user: 'mehdipfe437@gmail.com',
-        pass: 'xwdv dcba vkrb zayq'
+        pass: appPassword
       }
     });
 
     // Email content
     const mailOptions = {
       from: 'mehdipfe437@gmail.com',
-      to: 'mehdichebbi111@gmail.com',
+      to: 'mehdichebbi65@gmail.com',
       subject: `Portfolio Contact: ${subject}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">

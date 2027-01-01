@@ -1,17 +1,125 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Github, Linkedin, Mail, Server, Code, Database, Shield, AlertCircle, GitBranch, Cloud, Lock, Bell, FileText, ChevronDown, ExternalLink, Briefcase, GraduationCap, Award, Calendar, Zap, Activity, TrendingUp, Cpu, HardDrive, Network, Eye, Globe, Menu, X, Star, MapPin, Terminal, Users, Figma, Layers, Sparkles } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Activity, Boxes, Database, GitPullRequest, HardDrive, Linkedin, Mail, Menu, Network, ScrollText, Shield, Terminal, X } from 'lucide-react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
-import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { ViewCvLink } from '@/components/view-cv-link';
+
+const productionSkills = [
+  {
+    category: 'Kubernetes & Containers',
+    icon: Boxes,
+    description: 'Operate the cluster and migrate Docker workloads to Kubernetes.',
+    tools: ['Kubernetes', 'Docker', 'containerd'],
+  },
+  {
+    category: 'CI/CD & Code Quality',
+    icon: GitPullRequest,
+    description: 'Automate releases with in-cluster runners and quality gates.',
+    tools: ['GitHub Actions', 'SonarQube'],
+  },
+  {
+    category: 'Monitoring & SRE',
+    icon: Activity,
+    description: 'Track availability, response time, SLOs, and error budgets.',
+    tools: ['Prometheus', 'Grafana', 'Blackbox Exporter'],
+  },
+  {
+    category: 'Centralized Logging',
+    icon: ScrollText,
+    description: 'Collect and investigate logs across namespaces, pods, and nodes.',
+    tools: ['Elasticsearch', 'Kibana', 'Fluent Bit'],
+  },
+  {
+    category: 'Networking & Routing',
+    icon: Network,
+    description: 'Route traffic to cluster workloads and manage DNS and TLS.',
+    tools: ['Traefik', 'Gateway API', 'MetalLB', 'cert-manager', 'DNS'],
+  },
+  {
+    category: 'Runtime Security',
+    icon: Shield,
+    description: 'Monitor runtime activity and manage access and secrets.',
+    tools: ['Falco', 'Falcosidekick', 'Kubernetes RBAC', 'Vault'],
+  },
+  {
+    category: 'Distributed Storage',
+    icon: HardDrive,
+    description: 'Provision persistent volumes and manage replicas on dedicated NVMe disks.',
+    tools: ['Longhorn', 'Kubernetes StorageClasses', 'RWX / RWO'],
+  },
+  {
+    category: 'Backup & Recovery',
+    icon: Database,
+    description: 'Automate versioned workstation backups and maintain an independent cloud backup destination.',
+    tools: ['Go', 'QNAP NAS'],
+  },
+  {
+    category: 'Linux & Troubleshooting',
+    icon: Terminal,
+    description: 'Diagnose incidents across Linux, the network, and application workloads.',
+    tools: ['Linux', 'Bash', 'kubectl'],
+  },
+];
+
+
+const toolLogos: Record<string, { src: string; monochrome?: boolean }> = {
+  Kubernetes: { src: '/skills-logos/kubernetes-original.svg' },
+  Docker: { src: '/skills-logos/docker-original.svg' },
+  containerd: { src: '/skills-logos/containerd.svg', monochrome: true },
+  'GitHub Actions': { src: '/skills-logos/githubactions-original.svg' },
+  SonarQube: { src: '/skills-logos/sonarqube.svg', monochrome: true },
+  Prometheus: { src: '/skills-logos/prometheus-original.svg' },
+  Grafana: { src: '/skills-logos/grafana-original.svg' },
+  'Blackbox Exporter': { src: '/skills-logos/prometheus-original.svg' },
+  Elasticsearch: { src: '/skills-logos/elasticsearch.svg', monochrome: true },
+  Kibana: { src: '/skills-logos/kibana.svg', monochrome: true },
+  'Fluent Bit': { src: '/skills-logos/fluentbit.svg', monochrome: true },
+  Traefik: { src: '/skills-logos/traefikproxy.svg', monochrome: true },
+  'Gateway API': { src: '/skills-logos/kubernetes-original.svg' },
+  MetalLB: { src: '/skills-logos/metallb-white.png' },
+  'cert-manager': { src: '/skills-logos/cert-manager-logo-icon.svg' },
+  Falco: { src: '/skills-logos/falco.svg', monochrome: true },
+  Falcosidekick: { src: '/skills-logos/falco.svg', monochrome: true },
+  'Kubernetes RBAC': { src: '/skills-logos/kubernetes-original.svg' },
+  Vault: { src: '/skills-logos/vault.svg', monochrome: true },
+  Longhorn: { src: '/skills-logos/longhorn-icon-color.svg' },
+  'Kubernetes StorageClasses': { src: '/skills-logos/kubernetes-original.svg' },
+  Go: { src: '/skills-logos/go.svg', monochrome: true },
+  'QNAP NAS': { src: '/skills-logos/qnap.svg', monochrome: true },
+  Linux: { src: '/skills-logos/linux.svg', monochrome: true },
+  Bash: { src: '/skills-logos/gnubash.svg', monochrome: true },
+  kubectl: { src: '/skills-logos/kubernetes-original.svg' },
+};
+
+const conceptIcons: Record<string, typeof Network> = {
+  DNS: Network,
+  'RWX / RWO': HardDrive,
+};
+
+function ToolIcon({ tool }: { tool: string }) {
+  const logo = toolLogos[tool];
+  if (logo) {
+    return (
+      <img
+        src={logo.src}
+        alt=""
+        width={16}
+        height={16}
+        className={`size-4 shrink-0 object-contain ${logo.monochrome ? 'invert' : ''}`}
+      />
+    );
+  }
+
+  const Icon = conceptIcons[tool];
+  return Icon ? <Icon aria-hidden="true" className="size-4 shrink-0 text-blue-300" /> : null;
+}
 
 export default function Skills() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const [hoveredElement, setHoveredElement] = useState(null);
-  const t = useTranslations();
 
   // Mouse cursor effect
   useEffect(() => {
@@ -32,20 +140,6 @@ export default function Skills() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const skills = {
-    "Container Orchestration": ["Kubernetes", "Docker", "Containerd", "Podman", "Helm", "Kustomize"],
-    "CI/CD & GitOps": ["Jenkins", "ArgoCD", "GitHub Actions", "GitLab CI", "Tekton"],
-    "Monitoring & Logging": ["Prometheus", "Grafana", "ELK Stack", "Jaeger", "Fluentd", "Loki"],
-    "Service Mesh & Networking": ["Istio", "Calico", "Cilium", "MetalLB", "Nginx Ingress", "Envoy"],
-    "Security & Compliance": ["Falco", "HashiCorp Vault", "Cert-Manager", "Trivy", "Snyk", "OPA", "RBAC"],
-    "Storage Solutions": ["Longhorn", "GlusterFS", "Rook-Ceph", "MinIO", "Persistent Volumes"],
-    "Infrastructure as Code": ["Terraform", "Ansible", "Pulumi", "Crossplane"],
-    "Programming & Scripting": ["Python", "Bash", "Go", "JavaScript", "YAML"],
-    "Code Quality & Testing": ["SonarQube", "ESLint", "Jest", "Black", "MyPy", "Bandit"]
-  };
-
-
 
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden">
@@ -71,16 +165,11 @@ export default function Skills() {
       <nav className={`fixed top-0 w-full bg-slate-950/90 backdrop-blur-xl z-50 border-b border-slate-800 transition-all duration-300 ${scrolled ? 'py-2' : 'py-4'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/50">
-                <span className="text-white font-bold text-xl">MC</span>
-              </div>
-              <div className="text-xl font-bold text-white">Mehdi Chebbi</div>
-            </div>
+            <Link href="/" className="text-xl font-bold text-white">Mehdi Chebbi</Link>
             
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-1">
-              {['home', 'journey', 'projects', 'skills', 'contact'].map((section) => (
+            <div className="hidden md:flex space-x-1">
+              {['home', 'journey', 'skills', 'contact'].map((section) => (
                 <Link
                   key={section}
                   href={`/${section === 'home' ? '' : section}`}
@@ -95,12 +184,10 @@ export default function Skills() {
                   {section === 'skills' && (
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 shadow-lg shadow-blue-500/50"></div>
                   )}
-                  <span className="relative">{t(`navigation.${section}`)}</span>
+                  <span className="relative">{section}</span>
                 </Link>
               ))}
-              <div className="ml-4">
-                <LanguageSwitcher />
-              </div>
+              <ViewCvLink />
             </div>
 
             {/* Mobile Menu Button */}
@@ -117,23 +204,21 @@ export default function Skills() {
           {/* Mobile Navigation */}
           {mobileMenuOpen && (
             <div className="md:hidden py-4 space-y-2">
-              {['home', 'journey', 'projects', 'skills', 'contact'].map((section) => (
+              {['home', 'journey', 'skills', 'contact'].map((section) => (
                 <Link
                   key={section}
                   href={`/${section === 'home' ? '' : section}`}
-                  className={`w-full px-4 py-2 rounded-lg capitalize transition-all text-left ${
+                  className={`block w-full px-4 py-2 rounded-lg capitalize transition-all text-left ${
                     section === 'skills'
                       ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
                       : 'text-gray-400 hover:text-white hover:bg-slate-800'
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {t(`navigation.${section}`)}
+                  {section}
                 </Link>
               ))}
-              <div className="px-4 py-2">
-                <LanguageSwitcher />
-              </div>
+              <ViewCvLink />
             </div>
           )}
         </div>
@@ -143,65 +228,28 @@ export default function Skills() {
       <section className="relative pt-32 pb-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">{t('skills.title')}</h2>
-            <p className="text-gray-400 text-lg">{t('skills.subtitle')}</p>
+            <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Technical Expertise</h1>
+            <p className="text-gray-400 text-lg">Tools I use to build and operate production infrastructure at OSS.</p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Object.entries(skills).map(([category, items]) => (
+            {productionSkills.map(({ category, icon: Icon, description, tools }) => (
               <div key={category} className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-blue-500/50 transition-all hover:shadow-lg hover:shadow-blue-500/20">
                 <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                  <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                  <Icon aria-hidden="true" className="size-5 shrink-0 text-blue-400" />
                   {category}
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((skill, i) => (
-                    <span key={i} className="px-3 py-1.5 bg-slate-900/50 border border-slate-700 hover:border-blue-500/50 rounded-lg text-gray-300 text-sm transition-all">
-                      {skill}
-                    </span>
+                <p className="mb-4 text-sm leading-relaxed text-gray-400">{description}</p>
+                <ul className="flex flex-wrap gap-2">
+                  {tools.map((tool) => (
+                    <li key={tool} className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/50 px-3 py-1.5 text-sm text-gray-300">
+                      <ToolIcon tool={tool} />
+                      {tool}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-    
-
-      {/* Experience Level Section */}
-      <section className="relative py-16 px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Experience Levels</h2>
-            <p className="text-gray-400 text-lg">Self-assessed proficiency across key technologies</p>
-          </div>
-
-          <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700">
-            <div className="space-y-6">
-              {[
-                { skill: "Kubernetes", level: "Advanced", percentage: 95, color: "from-blue-500 to-blue-600" },
-                { skill: "Docker & Containerization", level: "Advanced", percentage: 90, color: "from-cyan-500 to-cyan-600" },
-                { skill: "CI/CD Pipelines", level: "Advanced", percentage: 88, color: "from-purple-500 to-purple-600" },
-                { skill: "Monitoring & Observability", level: "Advanced", percentage: 85, color: "from-green-500 to-green-600" },
-                { skill: "Infrastructure as Code", level: "Proficient", percentage: 80, color: "from-yellow-500 to-yellow-600" },
-                { skill: "Cloud Security", level: "Proficient", percentage: 78, color: "from-orange-500 to-orange-600" },
-                { skill: "Scripting & Automation", level: "Proficient", percentage: 75, color: "from-red-500 to-red-600" }
-              ].map((item, idx) => (
-                <div key={idx} className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-white font-semibold">{item.skill}</span>
-                    <span className="text-gray-400 text-sm">{item.level}</span>
-                  </div>
-                  <div className="w-full bg-slate-700 rounded-full h-2">
-                    <div 
-                      className={`bg-gradient-to-r ${item.color} h-2 rounded-full transition-all duration-1000 ease-out`}
-                      style={{ width: `${item.percentage}%` }}
-                    ></div>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
